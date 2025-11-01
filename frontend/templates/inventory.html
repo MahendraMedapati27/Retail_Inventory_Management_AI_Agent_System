@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory Management - Retail Inventory AI Agent System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-boxes"></i> Inventory Management</h1>
+    <p>Monitor and manage your product inventory levels</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">All Products</h2>
+        <button class="btn btn-primary" onclick="loadInventoryData()">
+            <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Current Stock</th>
+                    <th>Reorder Point</th>
+                    <th>Unit Cost</th>
+                    <th>Selling Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="inventory-table-body">
+                <tr>
+                    <td colspan="7" style="text-align: center;">Loading...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Low Stock Alerts</h2>
+    </div>
+    <div id="low-stock-products">
+        <p>Loading...</p>
+    </div>
+</div>
+
+<script>
+// Initialize inventory page
+document.addEventListener('DOMContentLoaded', function() {
+    loadInventoryData();
+});
+</script>
+{% endblock %}
+

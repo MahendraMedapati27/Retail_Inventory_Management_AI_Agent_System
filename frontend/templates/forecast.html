@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Demand Forecasting - Retail Inventory AI Agent System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-chart-line"></i> Demand Forecasting</h1>
+    <p>AI-powered demand prediction and trend analysis</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Forecast Request</h2>
+    </div>
+    <div class="form-group">
+        <label for="forecast-query" class="form-label">What would you like to forecast?</label>
+        <textarea 
+            id="forecast-query" 
+            class="form-input" 
+            rows="3"
+            placeholder="What is the demand forecast for the next 30 days?">What is the demand forecast for the next 30 days?</textarea>
+    </div>
+    <button class="btn btn-primary" onclick="generateForecast()">
+        <i class="fas fa-magic"></i> Generate Forecast
+    </button>
+</div>
+
+<div id="forecast-result">
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> Enter your forecast query above and click "Generate Forecast" to see predictions.
+    </div>
+</div>
+
+<script>
+// Initialize forecast page
+document.addEventListener('DOMContentLoaded', function() {
+    const queryInput = document.getElementById('forecast-query');
+    if (queryInput) {
+        queryInput.addEventListener('keypress', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                generateForecast();
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
+

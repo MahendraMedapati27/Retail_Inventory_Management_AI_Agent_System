@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Retail Inventory AI Agent System{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-store"></i>
+                <span>RetailAI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link {% if request.url.path == '/' %}active{% endif %}">
+                    <i class="fas fa-home"></i> Dashboard
+                </a></li>
+                <li><a href="/inventory" class="nav-link {% if '/inventory' in request.url.path %}active{% endif %}">
+                    <i class="fas fa-boxes"></i> Inventory
+                </a></li>
+                <li><a href="/forecast" class="nav-link {% if '/forecast' in request.url.path %}active{% endif %}">
+                    <i class="fas fa-chart-line"></i> Forecast
+                </a></li>
+                <li><a href="/procurement" class="nav-link {% if '/procurement' in request.url.path %}active{% endif %}">
+                    <i class="fas fa-shopping-cart"></i> Procurement
+                </a></li>
+                <li><a href="/logistics" class="nav-link {% if '/logistics' in request.url.path %}active{% endif %}">
+                    <i class="fas fa-truck"></i> Logistics
+                </a></li>
+            </ul>
+            <div class="nav-user">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Retail Inventory AI Agent System. All rights reserved.</p>
+            <p>Powered by LangGraph, Groq, Pinecone & Supabase</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/scripts.js"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
+

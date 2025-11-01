@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Logistics - Retail Inventory AI Agent System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-truck"></i> Logistics Optimization</h1>
+    <p>AI-powered route optimization and delivery scheduling</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Logistics Request</h2>
+    </div>
+    <div class="form-group">
+        <label for="logistics-query" class="form-label">What logistics optimization would you like?</label>
+        <textarea 
+            id="logistics-query" 
+            class="form-input" 
+            rows="3"
+            placeholder="Optimize delivery routes for today">Optimize delivery routes for today</textarea>
+    </div>
+    <button class="btn btn-primary" onclick="loadLogisticsData()">
+        <i class="fas fa-magic"></i> Optimize Routes
+    </button>
+</div>
+
+<div id="logistics-result">
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> Enter your logistics query above and click "Optimize Routes" to see optimized delivery routes.
+    </div>
+</div>
+
+<script>
+// Initialize logistics page
+document.addEventListener('DOMContentLoaded', function() {
+    const queryInput = document.getElementById('logistics-query');
+    if (queryInput) {
+        queryInput.addEventListener('keypress', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                loadLogisticsData();
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
+
